@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MIポイント計算</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Yu Gothic","Hiragino Sans",sans-serif;
+    background:#f5f5f5;
+    color:#222;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    min-height:100vh;
+    background:#fff;
+    padding:25px;
+}
+
+h1{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:30px;
+    letter-spacing:2px;
+}
+
+input{
+    width:100%;
+    padding:18px;
+    font-size:36px;
+    text-align:right;
+    border:2px solid #222;
+    border-radius:12px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#b08d35;
+}
+
+table{
+    width:100%;
+    margin-top:35px;
+    border-collapse:collapse;
+}
+
+tr{
+    border-bottom:1px solid #ddd;
+}
+
+.label{
+    font-size:16px;
+    color:#666;
+    padding:22px 0;
+    width:40%;
+}
+
+.value{
+    text-align:right;
+    padding:18px 0;
+}
+
+.point{
+    font-size:32px;
+    color:#b08d35;
+    font-weight:bold;
+}
+
+.note{
+    font-size:12px;
+    color:#888;
+    margin-top:4px;
+    line-height:1.3;
+}
+
+@media(max-width:480px){
+
+.container{
+    padding:18px;
+}
+
+h1{
+    font-size:34px;
+}
+
+input{
+    font-size:32px;
+}
+
+.point{
+    font-size:28px;
+}
+
+.label{
+    font-size:15px;
+}
+
+.note{
+    font-size:11px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>MIポイント</h1>
+
+<input
+id="price"
+type="number"
+inputmode="numeric"
+placeholder="税込金額を入力">
+
+<table>
+
+<tr>
+
+<td class="label">
+プラス ゴールド
+</td>
+
+<td class="value">
+
+<div class="point" id="gold">
+0ポイント
+</div>
+
+<div class="note">
+※入会特典の1,000Pが含まれます
+</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="label">
+プラス
+</td>
+
+<td class="value">
+
+<div class="point" id="plus">
+0ポイント
+</div>
+
+<div class="note">
+※入会特典の1,000Pが含まれます
+</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="label">
+ベーシック
+</td>
+
+<td class="value">
+
+<div class="point" id="basic">
+0ポイント
+</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="label">
+アプリ
+</td>
+
+<td class="value">
+
+<div class="point" id="app">
+0ポイント
+</div>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+const input=document.getElementById("price");
+
+function format(num){
+    return Math.floor(num).toLocaleString()+"ポイント";
+}
+
+input.addEventListener("input",()=>{
+
+    const taxIn=parseFloat(input.value)||0;
+
+    const base=taxIn/1.1;
+
+    document.getElementById("gold").textContent=
+        format(base*0.08+1000);
+
+    document.getElementById("plus").textContent=
+        format(base*0.05+1000);
+
+    document.getElementById("basic").textContent=
+        format(base*0.02);
+
+    document.getElementById("app").textContent=
+        format(base*0.005);
+
+});
+
+</script>
+
+</body>
+</html>
